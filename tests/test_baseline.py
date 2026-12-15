@@ -37,6 +37,10 @@ class ThresholdTests(unittest.TestCase):
                 cutoff, actual = self.choose(y, p)
                 self.assertEqual((sum(np.array(p) >= cutoff), actual), (contacts, cost))
 
+    def test_decimal_cost_tie(self):
+        cutoff, cost = self.choose([1, 0, 0], [0.8] * 3, 0.3, 0.9)
+        self.assertEqual((cutoff, cost), (np.inf, 0.9))
+
     def test_against_exhaustive_search(self):
         rng = np.random.default_rng(42)
         for _ in range(100):

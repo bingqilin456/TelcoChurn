@@ -5,13 +5,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
-REVISION = "d5371f5d83a446ad5673cbcca3b814b926491f8a"
+REVISION = "6cac1315cf324030e0715ce7391097a9bf97195f"
 URL = (
-    "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/"
-    f"{REVISION}/data/Telco-Customer-Churn.csv"
+    "https://raw.githubusercontent.com/treselle-systems/customer_churn_analysis/"
+    f"{REVISION}/WA_Fn-UseC_-Telco-Customer-Churn.csv"
 )
 DIGEST = "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
-TARGET = Path(__file__).resolve().parents[1] / "data" / "Telco-Customer-Churn.csv"
+TARGET = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+)
 
 
 def verify(content: bytes) -> None:
