@@ -23,10 +23,22 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python scripts/fetch_data.py
       - run: python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180 --output-dir build TelcoChurn.ipynb
-      - name: Check six exploratory and four diagnostic PNGs
+      - name: Check published seed-42 figures and decision table
         run: |
           python - <<'PY'
           from pathlib import Path
+          import nbformat
+
+          notebook = nbformat.read("build/TelcoChurn.ipynb", as_version=4)
+          cells = {cell.id: cell for cell in notebook.cells}
+          def stdout(key):
+              return "".join(o.text for o in cells[key].outputs if o.get("name") == "stdout")
+
+          assert "开发种子： 42" in stdout("imports")
+          policies = {line.split()[0]: line.split()[1:] for line in stdout("decision").splitlines()
+                      if line.startswith(("Default", "Cost-based"))}
+          assert policies["Default"] == ["0.5000", "1241", "683", "0.6543", "0.5431", "4656"]
+          assert policies["Cost-based"] == ["0.1678", "2974", "148", "0.4529", "0.9010", "3714"]
           for number in range(1, 11):
               image, = Path("figures").glob(f"fig{number:02d}_*.png")
               assert image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), image
