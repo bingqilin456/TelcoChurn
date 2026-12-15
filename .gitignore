@@ -1,0 +1,36 @@
+# Local course materials, identity and team configuration
+/references/
+/.agents/
+/.ai-team/
+/AGENTS.md
+.codex/
+.env
+.env.*
+*.pem
+*.key
+
+# Local datasets, runs and course submissions
+/data/
+/figures/
+/build/
+/dist/
+/submission/
+*.csv
+*.xlsx
+*.zip
+*.pdf
+*.joblib
+*.pkl
+*.ipynb
+!/TelcoChurn.ipynb
+
+# Development environment
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
