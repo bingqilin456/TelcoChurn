@@ -4,6 +4,10 @@
 
 如果每次联系都要花钱，而漏掉一位流失客户的损失更大，应该优先联系哪些人？[开发 Notebook](TelcoChurn.ipynb) 从客户合同、在网时长和服务信息出发，比较流失风险排序，并用一组假设成本演示阈值决策。
 
+## 最终版代码页
+
+[TelcoChurn_final.ipynb](TelcoChurn_final.ipynb) 是从正式工作稿抽取并去除姓名、学号等身份信息的最终版代码页，保留随机森林、留出集一次评估、成本阈值、敏感性分析和用户画像。公开版使用 `RANDOM_STATE = 42` 复现流程；正式本地工作稿使用组长学号，匿名公开版不包含正式报告或实名材料。
+
 当前是项目 09 的**可复现开发基线**，不是最终报告。按老师的《09_TelcoChurn_项目任务书》组织模块 0–13，使用[任务书指定的 CSV](https://github.com/treselle-systems/customer_churn_analysis/blob/6cac1315cf324030e0715ce7391097a9bf97195f/WA_Fn-UseC_-Telco-Customer-Churn.csv)（7,043 行、21 列）。原件和个人工作副本不进公开仓库。
 
 ## 从空目录运行

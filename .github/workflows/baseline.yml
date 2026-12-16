@@ -43,3 +43,5 @@ jobs:
               image, = Path("figures").glob(f"fig{number:02d}_*.png")
               assert image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), image
           PY
+      - name: Execute sanitized final notebook
+        run: python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 --output-dir build TelcoChurn_final.ipynb
